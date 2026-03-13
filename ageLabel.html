@@ -1,0 +1,34 @@
+<input type="text" id="input" placeholder="年齢を入力">
+<button id="displayBtn">表示</button>
+<p id="result"></p>
+
+<script>
+  const input = document.getElementById("input");
+  const displayBtn = document.getElementById("displayBtn");
+  const result = document.getElementById("result");
+
+
+  
+  function getAgeLabel(age) { 
+  if (age >= 0 && age <= 12) {
+    return "子供です";
+  } else if (age >= 13 && age <= 19) {
+    return "ティーンです";
+  } else if (age >= 20 && age <= 64) {
+    return "大人です";
+  } else {
+    return "シニアです";
+  }
+}
+
+  displayBtn.addEventListener("click", function() {
+    const age = Number(input.value);
+
+    if (age < 0 || age > 100 || Number.isNaN(age)) {
+      result.textContent = "0〜100の正しい数字を入力してください";
+      return;
+    }
+    const ageLabel = getAgeLabel(age);
+    result.textContent = ageLabel;
+  });
+</script>

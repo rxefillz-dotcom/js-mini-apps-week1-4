@@ -1,0 +1,41 @@
+<input type="text" id="nickname" placeholder="名前を入力">
+<button id="greetBtn">あいさつ</button>
+<button id="counterBtn">カウント</button>
+<button id="resetBtn">リセット</button>
+<p id="greetResult"></p>
+<p id="countResult">回数: 0</p>
+
+ 
+<script>
+  const greetBtn = document.getElementById("greetBtn");
+  const counterBtn = document.getElementById("counterBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const result = document.getElementById("result");
+　const nicknameInput = document.getElementById("nickname");
+ 
+  
+greetBtn.addEventListener("click", function() {
+     const nickname = nicknameInput.value;
+    if (nickname === "") {
+      greetResult.textContent = "名前を入力してください";
+    } else {
+      greetResult.textContent = "こんにちは、" + nickname + "さん";
+    }
+  });
+  
+  let count = 0;
+  counterBtn.addEventListener("click", function() {
+   
+    count++;
+    
+    if (count >= 3) {
+      countResult.textContent = "回数: " + count + " 押しすぎ注意";
+    } else {
+      countResult.textContent = "回数: " + count;
+    }
+  });
+  resetBtn.addEventListener("click", function() {
+    count = 0;
+    countResult.textContent = "回数: 0";
+  });
+</script>

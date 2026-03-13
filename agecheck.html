@@ -1,0 +1,54 @@
+<div>
+  <label for="age">年齢:</label>
+  <input type="number" id="age" min="0">
+
+</div>
+
+<div>
+  <label>
+
+  <input type="checkbox" id="isMember">
+    会員です
+  </label>
+</div>
+
+<div>
+  <label>
+
+  <input type="checkbox" id="isPremium">
+    プレミアム会員です
+  </label>
+</div>
+
+<button id="checkAnd">20歳以上 かつ 会員ならOK</button>
+<button id="checkOr">20歳以上 または プレミアム会員ならOK</button>
+<p id="result"></p>
+
+<script>
+  const ageInput = document.getElementById("age");
+  const isMemberCheckbox = document.getElementById("isMember");
+  const isPremiumCheckbox = document.getElementById("isPremium");
+  const result = document.getElementById("result");
+  const checkAndBtn = document.getElementById("checkAnd");
+  const checkOrBtn = document.getElementById("checkOr");
+
+  checkAndBtn.addEventListener("click", function() {
+    const age = Number(ageInput.value);
+    const isMember = isMemberCheckbox.checked;
+    if (age >= 20 && isMember) {
+      result.textContent = "OK：20歳以上 かつ 会員です。";
+    } else {
+      result.textContent = "NG：どちらかが足りません。";
+    }
+  });
+  checkOrBtn.addEventListener("click", function() {
+    const age = Number(ageInput.value);
+    const isPremium = isPremiumCheckbox.checked;
+    if (age >= 20 || isPremium) {
+      result.textContent = "OK：20歳以上 または プレミアム会員です。";
+    } else {
+      result.textContent = "NG：20歳未満 かつ プレミアム会員でもありません。";
+    }
+  });
+
+</script>

@@ -1,0 +1,36 @@
+<body>
+  <h1>おみくじ</h1>
+  <button id="drawBtn">おみくじを引く</button>
+  <p id="result"></p>
+  
+  
+  <script>
+    const drawBtn = document.getElementById("drawBtn");
+    const result = document.getElementById("result");
+    
+    
+     function getFortune(num) {
+     if (num < 5) {
+      return {fortune: "超大吉", color: "red"};
+     } else if (num < 15) {
+      return {fortune: "大吉", color: "blue"};
+     } else if (num < 30) {
+      return {fortune: "中吉", color: "green"};
+     } else if (num < 50) {
+      return {fortune: "小吉", color: "yellow"};
+     } else {
+      return {fortune: "凶", color: "black"};
+     }
+     }
+
+    drawBtn.addEventListener("click", function() {
+      const num = Math.floor(Math.random() *100);
+      const fortune = getFortune(num);
+
+      result.textContent = fortune.fortune;
+      result.style.color = fortune.color;
+    });
+  </script>
+
+
+</body>
